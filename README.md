@@ -1,6 +1,7 @@
-# FFT-and-Wave-Forecasting
+# Reading waves with the FFT
 
-An exploration of using the FFT for wave data.
-- one file implements the DFT and FFt from scratch
-- one file implements a simple example of denoising with the FFT for a constructed signal
-- one file imports wave data and denoises it, eliminating wind waves
+Explore Fourier analysis through ocean wave data. The [interactive guide](web/README.md) starts with an illustrative buoy trace. The notebooks explore how the fast Fourier transform (FFT) reveals frequency components in a signal.
+
+- `DFT and FFT.ipynb` implements the discrete Fourier transform and FFT from scratch.
+- `FFT Simple Example.ipynb` explores filtering a constructed signal.
+- `FFT Surf Forecasting.ipynb` experiments with filtering wave data. A power threshold alone cannot tell us which components came from local wind.
