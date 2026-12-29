@@ -1,0 +1,101 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #faf9f3;
+  color: #102f43;
+  font: 1.125rem/1.55 system-ui, sans-serif;
+  --teal: #096560;
+}
+main { width: min(1080px, 90%); margin: auto; padding-bottom: 6rem }
+.masthead, header, nav, ol { display: flex; align-items: center; gap: 1rem }
+.masthead { font-weight: 750; font-size: 1.35rem; padding: 1.25rem 0; border-bottom: 1px solid #bccdc9 }
+.masthead svg, .number, a { color: var(--teal) }
+header { gap: 5%; padding: clamp(2rem, 5vw, 4rem) 0 }
+header img { width: 40% }
+h1, h2 { font-family: Georgia, serif; line-height: 1.07; letter-spacing: -.035em; text-wrap: balance }
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.85rem); margin: 0 }
+p { max-width: 65ch; margin: 1rem 0 0 }
+nav { padding: 1rem 1.5rem; background: #e1efea; border-radius: .65rem; flex-wrap: wrap }
+strong, .number { text-transform: uppercase; letter-spacing: .1em; font: bold .875rem ui-monospace, monospace }
+ol { margin: 0; padding-left: 2rem; flex-wrap: wrap; gap: 2rem; list-style: decimal-leading-zero }
+a { text-underline-offset: .24em; font-weight: 600 }
+a:hover { text-decoration-thickness: 3px }
+section { margin-top: 3.25rem }
+.number { float: left; margin: .25rem .9rem 0 0; border: 1px solid; padding: .38rem; border-radius: 50% }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.65rem); margin: 0; scroll-margin-top: 2rem }
+input:focus, :focus-visible { outline: 3px solid #ae4016; outline-offset: 4px }
+@media (max-width: 740px) {
+  body { font-size: 1rem }
+  header { flex-direction: column; gap: 1.5rem }
+  header img { width: min(100%, 390px) }
+  nav { gap: .5rem; padding: 1rem }
+  .number { float: none; display: inline-block; margin-bottom: .75rem }
+}
+figure { margin: 1.25rem 0 }
+.caption { font-size: 1rem; margin: 1.5rem 0 .75rem }
+.caption strong { color: var(--teal); margin-right: .5rem }
+details { margin-top: 1.5rem; border-block: 1px solid #bccdc9; padding: 1rem 0 }
+summary { color: var(--teal); cursor: pointer; font-weight: 650 }
+.plot { display: block; background: #102f43; border-radius: 1rem; fill: #faf9f3; font-size: .9375rem }
+/* Extend the input by one thumb radius at each end so its center follows the time axis. */
+.time-control {
+  --radius: 11px;
+  display: block;
+  margin-block: .25rem 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+.time-control input {
+  display: block;
+  appearance: none;
+  width: calc(100% + 2 * var(--radius));
+  height: 44px;
+  margin: 0 calc(-1 * var(--radius));
+  background: linear-gradient(var(--teal), var(--teal)) center / calc(100% - 2 * var(--radius)) 5px no-repeat;
+  cursor: pointer;
+}
+.time-control input::-webkit-slider-thumb {
+  appearance: none;
+  width: calc(2 * var(--radius));
+  height: calc(2 * var(--radius));
+  border: 3px solid #102f43;
+  border-radius: 50%;
+  background: #ffab50;
+}
+.time-control input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: calc(2 * var(--radius));
+  height: calc(2 * var(--radius));
+  border: 3px solid #102f43;
+  border-radius: 50%;
+  background: #ffab50;
+}
+@media (forced-colors: active) {
+  .time-control input { background: linear-gradient(CanvasText, CanvasText) center / 100% 4px no-repeat; forced-color-adjust: none }
+  .time-control input::-webkit-slider-thumb { background: Highlight; border-color: CanvasText }
+  .time-control input::-moz-range-thumb { background: Highlight; border-color: CanvasText }
+}
+output { display: block; color: var(--teal); font-weight: 700; font-variant-numeric: tabular-nums; font-size: clamp(1rem, 2vw, 1.4rem) }
+.comparison { display: block; font-size: 1rem; font-weight: 500; color: #102f43 }
+.calculation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.5rem;
+  margin: 1.25rem 0;
+}
+.calculation h3 { margin: 0; font: bold 1.45rem Georgia, serif }
+.calculation p { margin: .75rem 0 }
+.equation {
+  background: #e1efea;
+  padding: 1rem .25rem;
+  border-radius: .5rem;
+  font: clamp(1.125rem, 2.2vw, 1.6rem)/1.4 Georgia, serif;
+  text-align: center;
+}
+.argument { vertical-align: middle; font-size: 2.1em; line-height: 1 }
+.fraction { display: inline-grid; vertical-align: middle; font-size: .48em; line-height: 1.25 }
+.fraction span { border-bottom: 1px solid; padding-inline: .18em }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem }
+dt { font: italic 1.25rem Georgia, serif; color: var(--teal) }
+dd { margin: 0 }
+.equation + h3 { margin-top: 1.5rem }
