@@ -6,10 +6,11 @@ interface ExperimentProps {
   caption: string
   children: ReactNode
   result: ReactNode
+  mathSummary?: string
   math: ReactNode
 }
 
-export function Experiment({ prediction, source, caption, children, result, math }: ExperimentProps) {
+export function Experiment({ prediction, source, caption, children, result, mathSummary = 'Explore the math', math }: ExperimentProps) {
   return <figure>
     <figcaption>
       <p>{prediction}</p>
@@ -18,7 +19,7 @@ export function Experiment({ prediction, source, caption, children, result, math
     {children}
     {result}
     <details>
-      <summary>Explore the math</summary>
+      <summary>{mathSummary}</summary>
       {math}
     </details>
   </figure>
