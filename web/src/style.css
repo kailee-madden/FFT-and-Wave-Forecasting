@@ -17,7 +17,7 @@ h1 { font-size: clamp(2.2rem, 4.5vw, 3.85rem); margin: 0 }
 p { max-width: 65ch; margin: 1rem 0 0 }
 nav { padding: 1rem 1.5rem; background: #e1efea; border-radius: .65rem; flex-wrap: wrap }
 strong, .number { text-transform: uppercase; letter-spacing: .1em; font: bold .875rem ui-monospace, monospace }
-ol { margin: 0; padding-left: 2rem; flex-wrap: wrap; gap: 2rem; list-style: decimal-leading-zero }
+ol { margin: 0; padding-left: 2rem; flex-wrap: wrap; gap: .75rem 3.5rem; list-style: decimal-leading-zero }
 a { text-underline-offset: .24em; font-weight: 600 }
 a:hover { text-decoration-thickness: 3px }
 section { margin-top: 3.25rem }
@@ -99,3 +99,5 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem }
 dt { font: italic 1.25rem Georgia, serif; color: var(--teal) }
 dd { margin: 0 }
 .equation + h3 { margin-top: 1.5rem }
+.delay-control { max-width: 32rem; margin: 1rem auto; padding-inline: 1.25rem }
+.contributions { display: flex; flex-wrap: wrap; column-gap: 1.5rem }

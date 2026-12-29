@@ -1,17 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { usePlotWidth } from './usePlotWidth'
 import { elevation, period } from './wave'
 
 export const plotInsets = { left: 44, right: 26 }
 
 export function Plot({ time, meters }: { time: number, meters: number }) {
-  const svg = useRef<SVGSVGElement>(null)
-  const [width, setWidth] = useState(320)
-  useLayoutEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
-    observer.observe(svg.current!)
-    return () => observer.disconnect()
-  }, [])
-
+  const { svg, width } = usePlotWidth()
   const height = Math.max(270, Math.min(width * .44, 390))
   const mean = (height - 18) / 2
   const x = (t: number) => plotInsets.left + (width - plotInsets.left - plotInsets.right) * t / period
