@@ -1,3 +1,9 @@
 # Local project planning
 /docs/roadmap.md
 /openspec/
+
+# Web dependencies, build output and test reports
+/web/**/node_modules/
+/web/**/dist/
+/web/**/test-results/
+/web/**/playwright-report/
