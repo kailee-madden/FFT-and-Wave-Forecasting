@@ -101,3 +101,39 @@ dd { margin: 0 }
 .equation + h3 { margin-top: 1.5rem }
 .delay-control { max-width: 32rem; margin: 1rem auto; padding-inline: 1.25rem }
 .contributions { display: flex; flex-wrap: wrap; column-gap: 1.5rem }
+
+.sampling-controls { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-block: 1rem }
+.sampling-controls fieldset { padding: 0; margin: 0; border: 0 }
+.sampling-controls legend { font-weight: 600 }
+.sampling-controls label {
+  display: inline-flex;
+  gap: .6rem;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .75rem;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.sampling-controls label:has(:checked) { background: #e1efea; color: var(--teal); font-weight: bold }
+.sampling-controls input { margin: 0; accent-color: var(--teal); width: 1rem; height: 1rem }
+.readings { width: min(100%, 28rem); border-collapse: collapse; font-variant-numeric: tabular-nums }
+.readings caption { padding-block: .75rem }
+.readings th, .readings td { padding: .4rem .75rem; text-align: right }
+.readings tbody tr:nth-child(odd) { background: #e1efea }
+.readings tbody th { font-weight: 500 }
+
+.sampling-controls { align-items: end }
+.sampling-lesson { max-width: 65ch }
+.sampling-lesson h3 { margin: 1.75rem 0 .6rem; font: bold clamp(1.4rem, 3vw, 1.8rem)/1.2 Georgia, serif }
+.sampling-lesson h3 + p { margin-top: 0 }
+.sampling-lesson table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.sampling-lesson caption { margin: 1.25rem 0 .5rem; text-align: left; font-size: 1rem; color: var(--teal) }
+.sampling-lesson :is(td, th) { padding: .55rem .75rem; border-bottom: 1px solid #bccdc9 }
+.evidence { text-align: right }
+.evidence th:first-child, .frequency-results { text-align: left }
+.evidence tbody tr:nth-child(odd), .frequency-results [aria-current=true] { background: #e1efea }
+.frequency-results [aria-current=true] th { box-shadow: inset 4px 0 var(--teal) }
+@media (max-width: 480px) {
+  .sampling-lesson table { font-size: .9375rem; line-height: 1.35 }
+  .sampling-lesson :is(td, th) { padding: .5rem .35rem }
+}

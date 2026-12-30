@@ -10,9 +10,11 @@ function Calculation({ time, value }: { time: number, value: string }) {
       <p>Subtract the trough elevation from the crest elevation. Both readings use the same zero.</p>
       <div className="equation">1 m − (−1 m) = 2 m</div>
       <h3>Frequency</h3>
-      <p>The period <i>T</i> tells us how long one cycle takes. Frequency <i>f</i> counts cycles
-        per second, measured in hertz (Hz).</p>
+      <p>To find frequency <i>f</i> in hertz, divide one cycle by the period <i>T</i> in seconds.</p>
       <div className="equation"><i>f</i> = 1 / <i>T</i> = 1 / ({period} s) = {1 / period} Hz</div>
+      <p>You can also go the other way. If a surf forecast shows a peak at 0.0625 Hz,
+        how long is one swell cycle?</p>
+      <div className="equation"><i>T</i> = 1 / <i>f</i> = 1 / 0.0625 Hz = 16 s</div>
     </div>
     <div>
       <h3>Elevation at {time} s</h3>
@@ -54,8 +56,17 @@ export function BuoyTrace() {
         At 4 seconds the buoy is back at zero, but it’s only halfway down.</p>
       <p>At 6 seconds the buoy reaches the trough, 1 meter below the mean. From crest to trough,
         <b> this wave is 2 meters high.</b></p>
-      <p>Now look at the time axis. One full cycle takes 8 seconds. What would the buoy record
-        if a second wave rose and fell twice as often?</p>
+      <h3>How often does the wave repeat?</h3>
+      <p>Follow the curve from 0 to 8 seconds. The buoy starts at the mean, rises to a crest,
+        dips to a trough and returns to the mean moving upward. One full cycle takes 8 seconds.
+        That’s the wave’s <b>period</b>.</p>
+      <p><b>Frequency</b> tells us how many cycles happen in one second. We measure it in
+        <b> hertz (Hz)</b>. One hertz means one complete cycle per second.</p>
+      <p>Move the slider to 1 second. The buoy is only one eighth of the way through its cycle.
+        One eighth is 0.125, so this wave’s frequency is <b>{1 / period} Hz</b>.
+        Any wave with an 8-second period has that frequency, regardless of its height.</p>
+      <p>A 4-second wave completes two cycles in the same 8 seconds. That’s twice the
+        frequency, <b>0.25 Hz</b>. What would the buoy record if both waves passed together?</p>
     </>}
     math={<Calculation time={time} value={value} />}
   >

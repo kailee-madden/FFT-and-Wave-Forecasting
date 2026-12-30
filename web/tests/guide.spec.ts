@@ -10,9 +10,17 @@ test('direct preview loads using only local assets', async ({ page, baseURL }) =
   })
   page.on('requestfailed', request => failures.push(request.url()))
   page.on('response', response => {
-    if (!response.ok()) failures.push(response.url())
+    if (!response.ok() && response.status() !== 304) failures.push(response.url())
   })
-  await page.goto('./#buoy-trace')
+  await page.goto('./')
+  for (const id of ['wave-superposition', 'buoy-measurements', 'buoy-trace']) {
+    await page.goto('./#' + id)
+    await page.reload()
+    await expect(page.locator('#' + id)).toBeFocused()
+    await expect(page.locator('header img')).toHaveJSProperty('complete', true)
+    expect(await page.locator('header img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    await expect(page.locator('body')).toHaveCSS('margin', '0px')
+  }
   await expect(intro(page).locator('h2')).toBeInViewport()
   await expect(intro(page).getByRole('slider')).toBeVisible()
   await expect(intro(page).locator('summary')).toBeVisible()
@@ -148,14 +156,20 @@ test('the worked calculation tracks the marker from crest to trough', async ({ p
 test('the opening connects buoy motion to frequency', async ({ page }) => {
   await page.goto('./')
   await expect(page.locator('header')).toContainText('fast Fourier transform (FFT)')
-  await expect(page.getByText(/One full cycle takes 8 seconds/)).toBeVisible()
+  await expect(intro(page).locator('details')).not.toHaveAttribute('open')
+  await expect(intro(page).getByText(/One full cycle takes 8 seconds/)).toBeVisible()
+  await expect(intro(page).getByText(/hertz \(Hz\).*One hertz means one complete cycle per second/)).toBeVisible()
+  await expect(intro(page).getByText(/one eighth.*0\.125 Hz.*regardless of its height/)).toBeVisible()
+  await expect(intro(page).getByText(/4-second wave.*twice the frequency, 0\.25 Hz/)).toBeVisible()
   await intro(page).locator('summary').click()
-  await expect(page.getByText(/0\.125 Hz/)).toBeVisible()
+  const math = intro(page).locator('details')
+  await expect(math.getByText(/0\.125 Hz/)).toBeVisible()
+  await expect(math.getByText(/1 \/ 0\.0625 Hz = 16 s/)).toBeVisible()
 })
 
 test('each published fragment leads into its own experiment', async ({ page }) => {
   await page.goto('./')
-  for (const [id, input] of [['buoy-trace', 'time'], ['wave-superposition', 'delay']]) {
+  for (const [id, input] of [['buoy-trace', 'time'], ['wave-superposition', 'delay'], ['buoy-measurements', 'interval-1']]) {
     await page.locator('nav a[href="#' + id + '"]').press('Enter')
     await expect(page.locator('#' + id)).toBeFocused()
     await page.reload()
@@ -164,4 +178,23 @@ test('each published fragment leads into its own experiment', async ({ page }) =
     await page.keyboard.press('Tab')
     await expect(page.locator('#' + input)).toBeFocused()
   }
+})
+
+test('lesson three starts undelayed and maintains its own settings', async ({ page }) => {
+  await page.goto('./#wave-superposition')
+  await page.locator('#delay').press('End')
+  const link = page.getByRole('link').nth(2)
+  await expect(link).toHaveAttribute('href', '#buoy-measurements')
+  await link.click()
+  await expect(page.locator('#buoy-measurements')).toBeFocused()
+  await expect(page.getByText(/fixed delay of 0 seconds/)).toBeVisible()
+  const choice = (value: number) => page.getByRole('radio', { name: value + ' s', exact: true })
+  await expect(choice(1)).toBeChecked()
+  await expect(choice(24)).toBeChecked()
+  await choice(3).check()
+  await choice(48).check()
+  await expect(page.locator('#delay')).toHaveValue('4')
+  await page.locator('#delay').press('Home')
+  await expect(choice(3)).toBeChecked()
+  await expect(choice(48)).toBeChecked()
 })
