@@ -46,7 +46,9 @@ export function WaveSuperposition() {
         and the buoy rises to 1.50 m. With a 3-second delay, a trough meets the first crest
         and brings the reading down to 0.50 m.</p>
       <p>Delaying the shorter wave moves its crests to the right. Both periods stay the same.
-        After a full 4-second delay the curves line up exactly as they started.</p>
+        The long wave still completes one cycle in 8 seconds (0.125 Hz) and the short wave
+        completes two in that time (0.25 Hz). After a full 4-second delay the curves line up
+        exactly as they started.</p>
       <p>How often should a buoy take readings to capture both rhythms?</p>
     </>}
     mathSummary={`Explore the math · Delay ${delay} s`}

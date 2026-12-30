@@ -1,3 +1,4 @@
+import { BuoyMeasurements } from './BuoyMeasurements'
 import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -9,6 +10,7 @@ import coast from './coast.svg'
 const sections = [
   { id: 'buoy-trace', title: 'How tall is this wave?', content: <BuoyTrace /> },
   { id: 'wave-superposition', title: 'What happens when waves overlap?', content: <WaveSuperposition /> },
+  { id: 'buoy-measurements', title: 'Can a buoy miss a wave?', content: <BuoyMeasurements /> },
 ]
 
 function Guide() {

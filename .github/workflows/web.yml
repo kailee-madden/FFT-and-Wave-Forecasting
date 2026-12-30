@@ -11,11 +11,13 @@ permissions:
 
 concurrency:
   group: web-ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
   test:
     name: Web build and tests
+    outputs:
+      uploaded: ${{ steps.upload.outcome == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -33,3 +35,36 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - name: Check current main commit and tested site
+        id: release
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$GITHUB_SHA" == "$tip" ]]; then
+            test -s dist/index.html
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload tested Pages site
+        id: upload
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.release.outputs.current == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.test.result == 'success' && needs.test.outputs.uploaded == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy tested Pages site
+        id: deployment
+        uses: actions/deploy-pages@v4
