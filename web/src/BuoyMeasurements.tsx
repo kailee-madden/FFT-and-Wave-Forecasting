@@ -107,9 +107,9 @@ function IntervalResult({ interval, readings }: RecordData) {
 }
 
 const outcomes = {
-  1: { periods: '8 s and 4 s', frequencies: '0.125 Hz and 0.25 Hz', result: 'Both rhythms are present.' },
-  2: { periods: '8 s alone', frequencies: '0.125 Hz', result: 'The short wave still contributes zero.' },
-  3: { periods: '8 s and 12 s', frequencies: '0.125 Hz and about 0.083 Hz', result: 'The two possible mixtures still match.' },
+  1: 'Both rhythms are present.',
+  2: 'The short wave still contributes zero.',
+  3: 'The two possible mixtures still match.',
 }
 
 function SamplingConclusion({ interval, duration, readings }: RecordData) {
@@ -119,28 +119,10 @@ function SamplingConclusion({ interval, duration, readings }: RecordData) {
     <p>{duration === 24
       ? `Try 48 s. At this interval you’ll collect ${count * 2} readings instead of ${count}.`
       : `You collected ${count} readings instead of ${count / 2}. The first ${count / 2} are unchanged.`}
-      {' '}{outcomes[interval].result} Watching longer adds more dots at the end.
+      {' '}{outcomes[interval]} Watching longer adds more dots at the end.
       It can’t fill the gaps between earlier readings.</p>
-    <h3>What would the fast Fourier transform (FFT) find?</h3>
-    <p>The ocean stayed the same. Every reading was accurate. Yet the 4-second wave
-      showed up clearly at one interval, disappeared at another and looked like a 12-second wave
-      at the third.</p>
-    <table className="frequency-results">
-      <caption>Expected FFT results for either record length</caption>
-      <thead><tr><th scope="col">Interval</th><th scope="col">Apparent periods</th><th scope="col">Frequencies</th></tr></thead>
-      <tbody>{intervals.map(value => <tr key={value} aria-current={value === interval}>
-        <th scope="row">{value} s</th><td>{outcomes[value].periods}</td><td>{outcomes[value].frequencies}</td>
-      </tr>)}</tbody>
-    </table>
-    <p>The FFT finds rhythms in the readings. At a 3 s interval,
-      it would correctly find a rhythm repeating every 12 seconds. We’d be wrong to conclude
-      that a 12-second wave passed the buoy.</p>
-    <h3>What did we learn?</h3>
-    <p><b>How often we measure</b> determines which rhythms we can capture.{' '}
-      <b>How long we watch</b> can help us tell nearby frequencies apart.
-      Even a perfect FFT can’t recover a wave that left no trace in the readings.</p>
-    <p>Now take the 1-second readings and hide the line. All we have is a list of numbers.
-      How can the FFT find the 8-second and 4-second waves in that list?</p>
+    <p>How often we measure determines which rhythms leave a trace. Next, we’ll use the
+      readings taken one second apart to look for those rhythms.</p>
   </>
 }
 

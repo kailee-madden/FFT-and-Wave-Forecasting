@@ -30,8 +30,9 @@ Production runs are serialized. Only deployment has Pages write and identity tok
 
 After merging, compare the run SHA with main and check the deployment URL.
 Open [Reading waves](https://kailee-madden.github.io/FFT-and-Wave-Forecasting/) in a fresh browser.
-Reload `#buoy-trace`, `#wave-superposition` and `#buoy-measurements` under that path.
+Reload `#buoy-trace`, `#wave-superposition`, `#buoy-measurements` and `#fourier-analysis` under that path.
 Check that scripts, styles and the coast image load and try both sampling controls.
+Tab from the fourth heading to the test frequency slider. Step from two to three cycles and check for a 1.00 m peak at 0.125 Hz. Continue to six cycles to reveal 0.50 m at 0.250 Hz.
 Record the SHA, URL and results in the PR. Locally, `npm test` previews the build under the same project path.
 
 If publication fails, inspect the failed step and check the Pages source and environment restrictions.

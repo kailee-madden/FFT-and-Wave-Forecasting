@@ -13,7 +13,7 @@ test('direct preview loads using only local assets', async ({ page, baseURL }) =
     if (!response.ok() && response.status() !== 304) failures.push(response.url())
   })
   await page.goto('./')
-  for (const id of ['wave-superposition', 'buoy-measurements', 'buoy-trace']) {
+  for (const id of ['wave-superposition', 'buoy-measurements', 'fourier-analysis', 'buoy-trace']) {
     await page.goto('./#' + id)
     await page.reload()
     await expect(page.locator('#' + id)).toBeFocused()
@@ -169,7 +169,8 @@ test('the opening connects buoy motion to frequency', async ({ page }) => {
 
 test('each published fragment leads into its own experiment', async ({ page }) => {
   await page.goto('./')
-  for (const [id, input] of [['buoy-trace', 'time'], ['wave-superposition', 'delay'], ['buoy-measurements', 'interval-1']]) {
+  await expect(page.locator('nav a').nth(3)).toHaveAttribute('href', '#fourier-analysis')
+  for (const [id, input] of [['buoy-trace', 'time'], ['wave-superposition', 'delay'], ['buoy-measurements', 'interval-1'], ['fourier-analysis', 'frequency']]) {
     await page.locator('nav a[href="#' + id + '"]').press('Enter')
     await expect(page.locator('#' + id)).toBeFocused()
     await page.reload()
