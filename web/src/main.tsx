@@ -1,3 +1,4 @@
+import { FourierAnalysis } from './FourierAnalysis'
 import { BuoyMeasurements } from './BuoyMeasurements'
 import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -11,6 +12,7 @@ const sections = [
   { id: 'buoy-trace', title: 'How tall is this wave?', content: <BuoyTrace /> },
   { id: 'wave-superposition', title: 'What happens when waves overlap?', content: <WaveSuperposition /> },
   { id: 'buoy-measurements', title: 'Can a buoy miss a wave?', content: <BuoyMeasurements /> },
+  { id: 'fourier-analysis', title: 'How can we test for a frequency?', content: <FourierAnalysis /> },
 ]
 
 function Guide() {

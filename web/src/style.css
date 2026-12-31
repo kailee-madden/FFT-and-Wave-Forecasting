@@ -130,10 +130,26 @@ dd { margin: 0 }
 .sampling-lesson caption { margin: 1.25rem 0 .5rem; text-align: left; font-size: 1rem; color: var(--teal) }
 .sampling-lesson :is(td, th) { padding: .55rem .75rem; border-bottom: 1px solid #bccdc9 }
 .evidence { text-align: right }
-.evidence th:first-child, .frequency-results { text-align: left }
-.evidence tbody tr:nth-child(odd), .frequency-results [aria-current=true] { background: #e1efea }
-.frequency-results [aria-current=true] th { box-shadow: inset 4px 0 var(--teal) }
+.evidence th:first-child { text-align: left }
+.evidence tbody tr:nth-child(odd) { background: #e1efea }
 @media (max-width: 480px) {
   .sampling-lesson table { font-size: .9375rem; line-height: 1.35 }
   .sampling-lesson :is(td, th) { padding: .5rem .35rem }
 }
+
+.spectrum-control { margin: 1rem 0 .25rem }
+#frequency { margin: .4rem 0 0 calc(42px - var(--radius)); width: calc(100% - 68px + 2 * var(--radius)) }
+.spectrum { cursor: pointer; margin-bottom: .75rem }
+.spectrum + output { font-size: clamp(.9375rem, 2vw, 1.25rem) }
+.sweep-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem }
+.sweep-actions button {
+  background: var(--teal);
+  color: white;
+  font: 600 1rem system-ui, sans-serif;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: none;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.sweep-actions button:disabled { background: #506571; cursor: default }

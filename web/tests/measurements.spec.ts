@@ -50,15 +50,12 @@ for (const width of [320, 1280]) {
 test('the interval explains missing and ambiguous waves without math', async ({ page }) => {
   await page.goto('./#buoy-measurements')
   const section = lesson(page)
-  const selected = section.locator('.frequency-results [aria-current=true]')
   await expect(section.getByText(/At 1 s.*0.71 m.*0.50 m.*1.21 m/)).toBeVisible()
-  await expect(selected.locator('td')).toHaveText(['8 s and 4 s', '0.125 Hz and 0.25 Hz'])
   await radio(page, 2).check()
   for (const duration of durations) {
     await radio(page, duration).check()
     await expect(section.getByText(/adds zero at every reading/)).toBeVisible()
     await expect(section.locator('.evidence tbody td:nth-child(3)')).toHaveText(Array(4).fill('0.00'))
-    await expect(selected.locator('td')).toHaveText(['8 s alone', '0.125 Hz'])
   }
   await expect(section.getByText(/24 readings instead of 12/)).toBeVisible()
   await radio(page, 3).check()
@@ -67,8 +64,8 @@ test('the interval explains missing and ambiguous waves without math', async ({ 
   }
   await expect(section.getByText(/aliasing/)).toBeVisible()
   await expect(section.getByText(/At 1 s.*1.21 m.*0.46 m/)).toBeVisible()
-  await expect(selected.locator('td')).toHaveText(['8 s and 12 s', '0.125 Hz and about 0.083 Hz'])
-  await expect(section.getByText(/How can the FFT find/)).toBeVisible()
+  await expect(section.getByText(/readings taken one second apart/)).toBeVisible()
+  await expect(section.getByText(/FFT/)).toHaveCount(0)
   await expect(section.locator('details[open]')).toHaveCount(0)
 })
 
